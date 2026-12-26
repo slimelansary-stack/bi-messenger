@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bi-messenger</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f0f12;color:#fff}
+header{padding:16px;background:#1a1a20;font-size:22px;font-weight:bold}
+#chat{padding:16px;height:70vh;overflow:auto}
+.msg{background:#2a2a35;padding:10px 14px;border-radius:16px;margin:8px 0;max-width:80%}
+form{display:flex;gap:8px;padding:12px;background:#1a1a20}
+input{flex:1;padding:12px;border-radius:20px;border:0}
+button{padding:12px 18px;border-radius:20px;border:0;background:#7c3aed;color:#fff}
+</style>
+</head>
+<body>
+<header>bi-messenger</header>
+<div id="chat"><div class="msg">أهلا بيك 👋</div></div>
+<form onsubmit="send(event)">
+<input id="t" placeholder="اكتب رسالة...">
+<button>ابعت</button>
+</form>
+<script>
+function send(e){e.preventDefault();let t=document.getElementById('t');if(!t.value)return;let d=document.createElement('div');d.className='msg';d.textContent=t.value;document.getElementById('chat').appendChild(d);t.value=''}
+</script>
+</body>
+</html>
